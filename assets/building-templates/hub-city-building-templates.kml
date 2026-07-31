@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Hub City Building Footprint Templates</name>
+    <Style id="template-1">
+      <LineStyle><color>ff4fc3f7</color><width>3</width></LineStyle>
+      <PolyStyle><color>994fc3f7</color></PolyStyle>
+    </Style>
+    <Style id="template-2">
+      <LineStyle><color>ff66bb6a</color><width>3</width></LineStyle>
+      <PolyStyle><color>9966bb6a</color></PolyStyle>
+    </Style>
+    <Style id="template-3">
+      <LineStyle><color>ffffca28</color><width>3</width></LineStyle>
+      <PolyStyle><color>99ffca28</color></PolyStyle>
+    </Style>
+    <Style id="template-4">
+      <LineStyle><color>ffff8a65</color><width>3</width></LineStyle>
+      <PolyStyle><color>99ff8a65</color></PolyStyle>
+    </Style>
+    <Style id="template-5">
+      <LineStyle><color>ffab47bc</color><width>3</width></LineStyle>
+      <PolyStyle><color>99ab47bc</color></PolyStyle>
+    </Style>
+    <Folder>
+      <name>🏭 Building Footprint Templates — Roosevelt Staging Area</name>
+    <Placemark>
+      <name>🏭 5,000 sq ft — 100 × 50 ft</name>
+      <styleUrl>#template-1</styleUrl>
+      <description><![CDATA[<b>Conceptual building footprint</b><br>Area: 5,000 sq. ft.<br>Dimensions: 100 × 50 ft.<br>Assumed height: 30 ft.<br>Use: Preliminary site-fit and economic-development screening.<br>Conceptual only: excludes parking, truck courts, setbacks, stormwater, landscaping, utilities, and easements.]]></description>
+      <ExtendedData>
+        <Data name="AreaSqFt"><value>5000</value></Data>
+        <Data name="LengthFt"><value>100</value></Data>
+        <Data name="WidthFt"><value>50</value></Data>
+        <Data name="HeightFt"><value>30</value></Data>
+        <Data name="Status"><value>Conceptual only</value></Data>
+      </ExtendedData>
+      <Polygon>
+        <extrude>1</extrude>
+        <altitudeMode>relativeToGround</altitudeMode>
+        <outerBoundaryIs><LinearRing><coordinates>-98.44074586179507,45.46848131868132,0 -98.44035413820494,45.46848131868132,0 -98.44035413820494,45.46861868131868,0 -98.44074586179507,45.46861868131868,0 -98.44074586179507,45.46848131868132,0</coordinates></LinearRing></outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>🏭 10,000 sq ft — 125 × 80 ft</name>
+      <styleUrl>#template-2</styleUrl>
+      <description><![CDATA[<b>Conceptual building footprint</b><br>Area: 10,000 sq. ft.<br>Dimensions: 125 × 80 ft.<br>Assumed height: 30 ft.<br>Use: Preliminary site-fit and economic-development screening.<br>Conceptual only: excludes parking, truck courts, setbacks, stormwater, landscaping, utilities, and easements.]]></description>
+      <ExtendedData>
+        <Data name="AreaSqFt"><value>10000</value></Data>
+        <Data name="LengthFt"><value>125</value></Data>
+        <Data name="WidthFt"><value>80</value></Data>
+        <Data name="HeightFt"><value>30</value></Data>
+        <Data name="Status"><value>Conceptual only</value></Data>
+      </ExtendedData>
+      <Polygon>
+        <extrude>1</extrude>
+        <altitudeMode>relativeToGround</altitudeMode>
+        <outerBoundaryIs><LinearRing><coordinates>-98.44079482724383,45.46784010989011,0 -98.44030517275617,45.46784010989011,0 -98.44030517275617,45.46805989010989,0 -98.44079482724383,45.46805989010989,0 -98.44079482724383,45.46784010989011,0</coordinates></LinearRing></outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>🏭 25,000 sq ft — 200 × 125 ft</name>
+      <styleUrl>#template-3</styleUrl>
+      <description><![CDATA[<b>Conceptual building footprint</b><br>Area: 25,000 sq. ft.<br>Dimensions: 200 × 125 ft.<br>Assumed height: 30 ft.<br>Use: Preliminary site-fit and economic-development screening.<br>Conceptual only: excludes parking, truck courts, setbacks, stormwater, landscaping, utilities, and easements.]]></description>
+      <ExtendedData>
+        <Data name="AreaSqFt"><value>25000</value></Data>
+        <Data name="LengthFt"><value>200</value></Data>
+        <Data name="WidthFt"><value>125</value></Data>
+        <Data name="HeightFt"><value>30</value></Data>
+        <Data name="Status"><value>Conceptual only</value></Data>
+      </ExtendedData>
+      <Polygon>
+        <extrude>1</extrude>
+        <altitudeMode>relativeToGround</altitudeMode>
+        <outerBoundaryIs><LinearRing><coordinates>-98.44094172359014,45.466978296703296,0 -98.44015827640986,45.466978296703296,0 -98.44015827640986,45.4673217032967,0 -98.44094172359014,45.4673217032967,0 -98.44094172359014,45.466978296703296,0</coordinates></LinearRing></outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>🏭 50,000 sq ft — 250 × 200 ft</name>
+      <styleUrl>#template-4</styleUrl>
+      <description><![CDATA[<b>Conceptual building footprint</b><br>Area: 50,000 sq. ft.<br>Dimensions: 250 × 200 ft.<br>Assumed height: 30 ft.<br>Use: Preliminary site-fit and economic-development screening.<br>Conceptual only: excludes parking, truck courts, setbacks, stormwater, landscaping, utilities, and easements.]]></description>
+      <ExtendedData>
+        <Data name="AreaSqFt"><value>50000</value></Data>
+        <Data name="LengthFt"><value>250</value></Data>
+        <Data name="WidthFt"><value>200</value></Data>
+        <Data name="HeightFt"><value>30</value></Data>
+        <Data name="Status"><value>Conceptual only</value></Data>
+      </ExtendedData>
+      <Polygon>
+        <extrude>1</extrude>
+        <altitudeMode>relativeToGround</altitudeMode>
+        <outerBoundaryIs><LinearRing><coordinates>-98.44078965448766,45.465775274725274,0 -98.43981034551233,45.465775274725274,0 -98.43981034551233,45.46632472527473,0 -98.44078965448766,45.46632472527473,0 -98.44078965448766,45.465775274725274,0</coordinates></LinearRing></outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>🏭 100,000 sq ft — 400 × 250 ft</name>
+      <styleUrl>#template-5</styleUrl>
+      <description><![CDATA[<b>Conceptual building footprint</b><br>Area: 100,000 sq. ft.<br>Dimensions: 400 × 250 ft.<br>Assumed height: 30 ft.<br>Use: Preliminary site-fit and economic-development screening.<br>Conceptual only: excludes parking, truck courts, setbacks, stormwater, landscaping, utilities, and easements.]]></description>
+      <ExtendedData>
+        <Data name="AreaSqFt"><value>100000</value></Data>
+        <Data name="LengthFt"><value>400</value></Data>
+        <Data name="WidthFt"><value>250</value></Data>
+        <Data name="HeightFt"><value>30</value></Data>
+        <Data name="Status"><value>Conceptual only</value></Data>
+      </ExtendedData>
+      <Polygon>
+        <extrude>1</extrude>
+        <altitudeMode>relativeToGround</altitudeMode>
+        <outerBoundaryIs><LinearRing><coordinates>-98.44063344718028,45.464006593406594,0 -98.43906655281974,45.464006593406594,0 -98.43906655281974,45.46469340659341,0 -98.44063344718028,45.46469340659341,0 -98.44063344718028,45.464006593406594,0</coordinates></LinearRing></outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    </Folder>
+  </Document>
+</kml>

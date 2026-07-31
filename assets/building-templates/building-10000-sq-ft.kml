@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Hub City Building Footprint Templates</name>
+    <Style id="template-1">
+      <LineStyle><color>ff66bb6a</color><width>3</width></LineStyle>
+      <PolyStyle><color>9966bb6a</color></PolyStyle>
+    </Style>
+    <Folder>
+      <name>🏭 Building Footprint Templates — Roosevelt Staging Area</name>
+    <Placemark>
+      <name>🏭 10,000 sq ft — 125 × 80 ft</name>
+      <styleUrl>#template-1</styleUrl>
+      <description><![CDATA[<b>Conceptual building footprint</b><br>Area: 10,000 sq. ft.<br>Dimensions: 125 × 80 ft.<br>Assumed height: 30 ft.<br>Use: Preliminary site-fit and economic-development screening.<br>Conceptual only: excludes parking, truck courts, setbacks, stormwater, landscaping, utilities, and easements.]]></description>
+      <ExtendedData>
+        <Data name="AreaSqFt"><value>10000</value></Data>
+        <Data name="LengthFt"><value>125</value></Data>
+        <Data name="WidthFt"><value>80</value></Data>
+        <Data name="HeightFt"><value>30</value></Data>
+        <Data name="Status"><value>Conceptual only</value></Data>
+      </ExtendedData>
+      <Polygon>
+        <extrude>1</extrude>
+        <altitudeMode>relativeToGround</altitudeMode>
+        <outerBoundaryIs><LinearRing><coordinates>-98.44079482724383,45.46784010989011,0 -98.44030517275617,45.46784010989011,0 -98.44030517275617,45.46805989010989,0 -98.44079482724383,45.46805989010989,0 -98.44079482724383,45.46784010989011,0</coordinates></LinearRing></outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    </Folder>
+  </Document>
+</kml>

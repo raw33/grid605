@@ -1,0 +1,62 @@
+[
+  {
+    "areaSqFt": 5000,
+    "expectedDimensionsFt": "100 × 50",
+    "computedDimensionsFt": "100.000 × 50.000",
+    "computedAreaSqFt": "5000.000",
+    "center": [
+      -98.44055,
+      45.46855
+    ],
+    "valid": true,
+    "sequence": 1
+  },
+  {
+    "areaSqFt": 10000,
+    "expectedDimensionsFt": "125 × 80",
+    "computedDimensionsFt": "125.000 × 80.000",
+    "computedAreaSqFt": "10000.000",
+    "center": [
+      -98.44055,
+      45.46795
+    ],
+    "valid": true,
+    "sequence": 2
+  },
+  {
+    "areaSqFt": 25000,
+    "expectedDimensionsFt": "200 × 125",
+    "computedDimensionsFt": "200.000 × 125.000",
+    "computedAreaSqFt": "25000.000",
+    "center": [
+      -98.44055,
+      45.46715
+    ],
+    "valid": true,
+    "sequence": 3
+  },
+  {
+    "areaSqFt": 50000,
+    "expectedDimensionsFt": "250 × 200",
+    "computedDimensionsFt": "250.000 × 200.000",
+    "computedAreaSqFt": "50000.000",
+    "center": [
+      -98.4403,
+      45.46605
+    ],
+    "valid": true,
+    "sequence": 4
+  },
+  {
+    "areaSqFt": 100000,
+    "expectedDimensionsFt": "400 × 250",
+    "computedDimensionsFt": "400.000 × 250.000",
+    "computedAreaSqFt": "100000.000",
+    "center": [
+      -98.43985,
+      45.46435
+    ],
+    "valid": true,
+    "sequence": 5
+  }
+]
