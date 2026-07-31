@@ -22,7 +22,7 @@
       <Polygon>
         <extrude>1</extrude>
         <altitudeMode>relativeToGround</altitudeMode>
-        <outerBoundaryIs><LinearRing><coordinates>-98.44094172359014,45.466978296703296,0 -98.44015827640986,45.466978296703296,0 -98.44015827640986,45.4673217032967,0 -98.44094172359014,45.4673217032967,0 -98.44094172359014,45.466978296703296,0</coordinates></LinearRing></outerBoundaryIs>
+        <outerBoundaryIs><LinearRing><coordinates>-98.45244855361403,45.4684365934066,0 -98.45166510643375,45.4684365934066,0 -98.45166510643375,45.46878,0 -98.45244855361403,45.46878,0 -98.45244855361403,45.4684365934066,0</coordinates></LinearRing></outerBoundaryIs>
       </Polygon>
     </Placemark>
     </Folder>

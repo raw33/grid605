@@ -5,8 +5,8 @@
     "computedDimensionsFt": "100.000 × 50.000",
     "computedAreaSqFt": "5000.000",
     "center": [
-      -98.44055,
-      45.46855
+      -98.45360413820494,
+      45.46871131868132
     ],
     "valid": true,
     "sequence": 1
@@ -17,8 +17,8 @@
     "computedDimensionsFt": "125.000 × 80.000",
     "computedAreaSqFt": "10000.000",
     "center": [
-      -98.44055,
-      45.46795
+      -98.45292841501195,
+      45.46867010989011
     ],
     "valid": true,
     "sequence": 2
@@ -29,8 +29,8 @@
     "computedDimensionsFt": "200.000 × 125.000",
     "computedAreaSqFt": "25000.000",
     "center": [
-      -98.44055,
-      45.46715
+      -98.45205683002389,
+      45.4686082967033
     ],
     "valid": true,
     "sequence": 3
@@ -41,8 +41,8 @@
     "computedDimensionsFt": "250.000 × 200.000",
     "computedAreaSqFt": "50000.000",
     "center": [
-      -98.4403,
-      45.46605
+      -98.45094041779201,
+      45.468505274725274
     ],
     "valid": true,
     "sequence": 4
@@ -53,8 +53,8 @@
     "computedDimensionsFt": "400.000 × 250.000",
     "computedAreaSqFt": "100000.000",
     "center": [
-      -98.43985,
-      45.46435
+      -98.44943228196999,
+      45.468436593406594
     ],
     "valid": true,
     "sequence": 5
