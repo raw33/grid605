@@ -42,10 +42,42 @@
   .card a{color:var(--accent);text-decoration:none;font-size:13px;font-weight:700;}
   .card a:hover{text-decoration:underline;}
 
+  .knowledge{margin-top:38px;padding-top:30px;border-top:1px solid var(--border);}
+  .knowledge-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:18px;flex-wrap:wrap;}
+  .knowledge-head h2{font-size:22px;margin:0 0 7px;}
+  .knowledge-head p{color:var(--muted);font-size:14px;line-height:1.55;max-width:760px;margin:0;}
+  .reviewed{color:var(--muted);font-size:11px;background:var(--panel2);border:1px solid var(--border);border-radius:999px;padding:6px 10px;white-space:nowrap;}
+  .authority-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;}
+  .authority{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px;}
+  .authority h3{font-size:16px;margin:0 0 12px;}
+  .authority ul{margin:0;padding-left:18px;}
+  .authority li{color:var(--muted);font-size:13px;line-height:1.55;margin-bottom:12px;}
+  .authority li:last-child{margin-bottom:0;}
+  .authority strong{color:var(--text);}
+  .authority a,.source-links a,.district-table a{color:var(--accent);font-weight:650;text-decoration:none;}
+  .authority a:hover,.source-links a:hover,.district-table a:hover{text-decoration:underline;}
+  .source-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid var(--border);}
+  .source-links a{font-size:12px;background:var(--panel2);border:1px solid var(--border);border-radius:7px;padding:6px 8px;}
+  .district-guide{margin-top:20px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px;overflow:hidden;}
+  .district-guide h3{font-size:16px;margin:0 0 7px;}
+  .district-guide>p{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 16px;}
+  .district-table{width:100%;border-collapse:collapse;font-size:13px;}
+  .district-table th{text-align:left;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:9px 10px;border-bottom:1px solid var(--border);}
+  .district-table td{vertical-align:top;padding:11px 10px;border-bottom:1px solid var(--border);line-height:1.45;}
+  .district-table tr:last-child td{border-bottom:0;}
+  .district-table td:first-child{font-weight:750;color:var(--accent);white-space:nowrap;}
+  .knowledge-note{margin-top:16px;background:#302716;border:1px solid #624a20;border-radius:10px;padding:12px 14px;color:#dfbd7c;font-size:12px;line-height:1.5;}
+
   footer{padding:20px 24px;text-align:center;color:var(--muted);font-size:11px;border-top:1px solid var(--border);}
 
   @media (max-width:640px){
     arcgis-embedded-map{height:460px;}
+    .district-guide{padding:15px;}
+    .district-table,.district-table tbody,.district-table tr,.district-table td{display:block;width:100%;}
+    .district-table thead{display:none;}
+    .district-table tr{padding:9px 0;border-bottom:1px solid var(--border);}
+    .district-table tr:last-child{border-bottom:0;}
+    .district-table td{border:0;padding:3px 0;}
   }
 
   :root{
@@ -77,14 +109,6 @@
 #zoningSection #viewport.grabbing {cursor:grabbing;}
 #zoningSection #stage {position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform;}
 #zoningSection #stage img {display:block;user-select:none;-webkit-user-drag:none;pointer-events:none;}
-#zoningSection /* Compare mode (side by side) */
-  #main.compare #viewport {width:50%;}
-#zoningSection #compareViewport {display:none;width:50%;position:relative;overflow:hidden;background:#0b0c0e;border-left:1px solid var(--border);cursor:grab;}
-#zoningSection #main.compare #compareViewport {display:block;}
-#zoningSection #compareStage {position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform;}
-#zoningSection #compareStage img {display:block;user-select:none;-webkit-user-drag:none;pointer-events:none;}
-#zoningSection /* Overlay (blend) mode */
-  #overlayImg {position:absolute;top:0;left:0;opacity:0;pointer-events:none;mix-blend-mode:normal;}
 #zoningSection .float-controls {position:absolute;bottom:16px;left:16px;display:flex;flex-direction:column;gap:6px;z-index:10;}
 #zoningSection .float-controls button {width:38px;height:38px;background:rgba(30,33,38,.9);border:1px solid var(--border);color:var(--text);border-radius:8px;font-size:18px;cursor:pointer;backdrop-filter:blur(4px);}
 #zoningSection .float-controls button:hover {border-color:var(--accent);}
@@ -115,14 +139,14 @@
     <div class="maptabs">
       <button id="tabBrown" class="active">Brown County</button>
       <button id="tabAberdeen">City of Aberdeen</button>
-      <button id="tabCompare">Compare</button>
+      <button id="tabGroton">City of Groton</button>
     </div>
     <div class="toolbar">
       <label><input type="checkbox" id="toggleLegend" checked> Legend</label>
-      <button id="rotateLock" title="Sync compare pan/zoom">🔗 Sync</button>
       <button id="resetBtn">⤢ Reset View</button>
       <button id="downloadBtn">⬇ Save current PNG</button>
-      <button id="beaconBtn" title="Open Brown County Beacon parcel viewer">🗺 Beacon (Parcels)</button>
+      <button id="beaconBtn" title="Open Brown County Beacon parcel viewer">🗺 Brown County Beacon</button>
+      <button id="edmundsBtn" title="Open Edmunds County GIS parcel viewer">🧭 Edmunds County GIS</button>
       <button id="arcgisBtn" title="Open City of Aberdeen GIS map">🏙 Aberdeen GIS</button>
     </div>
   </header>
@@ -139,11 +163,6 @@
       </div>
       <div id="zoomLabel">100%</div>
     </div>
-    <div id="compareViewport">
-      <div id="compareStage">
-        <img id="compareImg" src="" alt="Compare map" decoding="async">
-      </div>
-    </div>
     <div id="legend">
       <h2 style="margin-bottom:2px;">Legend Reference</h2>
       <div id="legendActiveMap" style="font-size:12px;color:var(--accent);font-weight:700;margin-bottom:10px;letter-spacing:.3px;">Brown County, SD</div>
@@ -153,7 +172,7 @@
   </div>
   <footer>
     <span id="footStatus">Brown County, SD — Official Zoning Map</span>
-    <span>For parcel-level lookup (owner, acreage, address), use the Beacon / Aberdeen GIS buttons above → official county/city data</span>
+    <span>For parcel-level lookup, use Brown County Beacon, Edmunds County GIS, or Aberdeen GIS above → official local data</span>
   </footer>
 </div>
 </div>
@@ -161,15 +180,17 @@
     <h1>Aberdeen &amp; Brown County <span>GIS Hub</span></h1>
     <nav>
       <a href="#" onclick="openZoningSection();return false;">🗺️ Zoning Map Viewer</a>
-      <a href="https://beacon.schneidercorp.com/Application.aspx?AppID=68&LayerID=436&PageTypeID=1&PageID=915" target="_blank" rel="noopener">Beacon Parcels ↗</a>
+      <a href="https://beacon.schneidercorp.com/Application.aspx?AppID=68&LayerID=436&PageTypeID=1&PageID=915" target="_blank" rel="noopener">Brown County Beacon ↗</a>
+      <a href="https://www.1stdistrict.org/edmundsts/" target="_blank" rel="noopener">Edmunds County GIS ↗</a>
       <a href="https://experience.arcgis.com/experience/0e166ed44a684f51ae9f7d2fe6d54aed/" target="_blank" rel="noopener">Aberdeen GIS ↗</a>
+      <a href="#knowledge">Zoning Knowledge ↓</a>
     </nav>
   </header>
 
   <main>
     <div class="intro">
       <h2>Infrastructure &amp; Environmental Screening Map</h2>
-      <p>Live ArcGIS map for Aberdeen, SD and the surrounding Brown County area. Pan, zoom, and use the legend and bookmarks below — click <strong>Full Screen</strong> for a larger view, or <strong>Open with Layers</strong> to access the full ArcGIS Map Viewer with layer controls. For zoning-specific reference, use the Zoning Map Viewer — a dedicated offline-friendly comparison tool for the official Brown County and City of Aberdeen zoning maps.</p>
+      <p>Live ArcGIS map for Aberdeen and the surrounding north-central South Dakota area. Pan, zoom, and use the legend and bookmarks below — click <strong>Full Screen</strong> for a larger view, or <strong>Open with Layers</strong> to access the full ArcGIS Map Viewer. For zoning reference, use the dedicated viewer for Brown County, Aberdeen, Groton, and additional nearby communities.</p>
     </div>
 
     <div class="map-wrap">
@@ -196,13 +217,18 @@
     <div class="cards">
       <div class="card">
         <h3>🗺️ Zoning Map Viewer</h3>
-        <p>Pan/zoom, side-by-side compare, and a searchable legend for the official Brown County and City of Aberdeen zoning maps.</p>
+        <p>Pan, zoom, and search map-specific legends for Brown County, Aberdeen, Groton, and additional nearby communities as they are added.</p>
         <a href="#" onclick="openZoningSection();return false;">Open viewer →</a>
       </div>
       <div class="card">
-        <h3>📋 Beacon — Parcel Data</h3>
+        <h3>📋 Brown County Beacon</h3>
         <p>Official Brown County parcel lookup: ownership, acreage, assessed value, and property records.</p>
-        <a href="https://beacon.schneidercorp.com/Application.aspx?AppID=68&LayerID=436&PageTypeID=1&PageID=915" target="_blank" rel="noopener">Open Beacon ↗</a>
+        <a href="https://beacon.schneidercorp.com/Application.aspx?AppID=68&LayerID=436&PageTypeID=1&PageID=915" target="_blank" rel="noopener">Open Brown County Beacon ↗</a>
+      </div>
+      <div class="card">
+        <h3>🧭 Edmunds County GIS</h3>
+        <p>Edmunds County's First District GIS site for parcel maps and local property information.</p>
+        <a href="https://www.1stdistrict.org/edmundsts/" target="_blank" rel="noopener">Open Edmunds County GIS ↗</a>
       </div>
       <div class="card">
         <h3>🏙️ City of Aberdeen GIS</h3>
@@ -210,6 +236,82 @@
         <a href="https://experience.arcgis.com/experience/0e166ed44a684f51ae9f7d2fe6d54aed/" target="_blank" rel="noopener">Open Aberdeen GIS ↗</a>
       </div>
     </div>
+
+    <section class="knowledge" id="knowledge" aria-labelledby="knowledgeTitle">
+      <div class="knowledge-head">
+        <div>
+          <h2 id="knowledgeTitle">Regional Zoning Knowledge</h2>
+          <p>A source-backed directory of planning authority, official zoning ordinances, maps, and GIS tools for the Aberdeen regional area. Direct ordinance links are provided wherever an official current document is publicly available.</p>
+        </div>
+        <span class="reviewed">Sources reviewed July 30, 2026</span>
+      </div>
+
+      <div class="authority-grid">
+        <article class="authority">
+          <h3>Brown County &amp; Hub Communities</h3>
+          <ul>
+            <li><strong>Aberdeen:</strong> The city independently administers zoning inside its corporate limits through <a href="https://www.aberdeen.sd.us/20/Community-Development" target="_blank" rel="noopener">Community Development</a>. The controlling regulations are in <a href="https://library.municode.com/sd/aberdeen/codes/code_of_ordinances?nodeId=PTIICOOR_CH60ZO" target="_blank" rel="noopener">Aberdeen City Code, Chapter 60 - Zoning</a>.</li>
+            <li><strong>Groton:</strong> The city maintains its own <a href="https://www.grotonsd.gov/page/planning-and-zoning" target="_blank" rel="noopener">Planning &amp; Zoning page</a> and <a href="https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/4460/grotoncity/3763790/Planning_and_Zoning_Map.pdf" target="_blank" rel="noopener">official zoning map</a>. Current city legislation should also be checked in the <a href="https://www.grotonsd.gov/o/grotoncity/page/city-ordinances" target="_blank" rel="noopener">Groton ordinance library</a>.</li>
+            <li><strong>Warner, Frederick, Groton &amp; Hecla fringe areas:</strong> Brown County Title 4 identifies joint-jurisdiction exclusions of 1½ miles at Warner, ½ mile at Frederick, and 1 mile at Groton and Hecla. Confirm the exact parcel authority with the city and county before relying on a map.</li>
+            <li><strong>Claremont, Columbia, Verdon &amp; Stratford:</strong> Brown County Title 4 expressly includes these incorporated communities within county zoning jurisdiction.</li>
+          </ul>
+          <div class="source-links">
+            <a href="https://www.brown.sd.us/sites/default/files/2025-12/TITLE%204%20%20%20%20%20ZONING%20-2025.pdf" target="_blank" rel="noopener">Brown County Title 4 ↗</a>
+            <a href="https://www.brown.sd.us/sites/default/files/2024-05/Brown-SD-Official-Zoning-Map.pdf" target="_blank" rel="noopener">Official county map ↗</a>
+            <a href="https://www.brown.sd.us/department/planning-zoning" target="_blank" rel="noopener">Planning department ↗</a>
+            <a href="https://beacon.schneidercorp.com/Application.aspx?AppID=68&amp;LayerID=436&amp;PageTypeID=1&amp;PageID=915" target="_blank" rel="noopener">Brown County Beacon ↗</a>
+          </div>
+        </article>
+
+        <article class="authority">
+          <h3>Edmunds County</h3>
+          <ul>
+            <li><strong>County jurisdiction:</strong> The current Edmunds County ordinance applies to the county's unincorporated areas as established on its official zoning map.</li>
+            <li><strong>Ipswich, Mina &amp; Roscoe area:</strong> Use the county GIS to identify parcels and mapped information, but do not assume an incorporated parcel is governed by the county ordinance. Verify the applicable authority with the <a href="https://edmunds.sdcounties.org/planning-zoning/" target="_blank" rel="noopener">Edmunds County Planning &amp; Zoning Office</a>.</li>
+            <li><strong>Official caution:</strong> Edmunds County itself advises that online ordinances are for general purposes and current conditions should be verified before making a decision.</li>
+          </ul>
+          <div class="source-links">
+            <a href="https://edmunds.sdcounties.org/files/2024/11/Edmunds-County-Zoning-Ordinance-5-07-24.pdf" target="_blank" rel="noopener">County zoning ordinance ↗</a>
+            <a href="https://edmunds.sdcounties.org/planning-zoning/" target="_blank" rel="noopener">Planning &amp; Zoning ↗</a>
+            <a href="https://www.1stdistrict.org/edmundsts/" target="_blank" rel="noopener">Edmunds County GIS ↗</a>
+          </div>
+        </article>
+
+        <article class="authority">
+          <h3>Spink County &amp; Redfield</h3>
+          <ul>
+            <li><strong>Redfield:</strong> Redfield is expressly excluded from Spink County's zoning jurisdiction and maintains municipal controls. Use the city's <a href="https://www.city.redfield-sd.com/city-resources/zoning-map" target="_blank" rel="noopener">zoning map resource</a> and <a href="https://library.municode.com/sd/redfield/codes/code_of_ordinances" target="_blank" rel="noopener">municipal code</a>.</li>
+            <li><strong>Mellette, Ashton &amp; Condé:</strong> Spink County Title 17 expressly includes these incorporated communities, along with Brentford, Doland, Frankfort, Hitchcock, Northville, Tulare, and Turton.</li>
+            <li><strong>County districts:</strong> Spink County's ordinance creates AG, LF, RU, C, HI, I, and FP districts. These labels should not be interpreted using Brown County or Aberdeen definitions.</li>
+          </ul>
+          <div class="source-links">
+            <a href="https://www.spinkcounty-sd.org/zoningordinances/TITLE_17_ZONING-updated%208-23-23.pdf" target="_blank" rel="noopener">Spink County Title 17 ↗</a>
+            <a href="https://spinkcounty-sd.org/zoning.html" target="_blank" rel="noopener">County Planning &amp; Zoning ↗</a>
+            <a href="https://www.city.redfield-sd.com/city-resources/zoning-map" target="_blank" rel="noopener">Redfield zoning map ↗</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="district-guide">
+        <h3>District-code crosswalk</h3>
+        <p>Zoning abbreviations are jurisdiction-specific. The same code can mean something different across county and city boundaries; always open the linked ordinance before applying a definition, setback, permitted use, or minimum lot size.</p>
+        <table class="district-table">
+          <thead>
+            <tr><th>Code family</th><th>Verified regional usage</th><th>Interpretation guidance</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>AG-P</td><td>Brown County: Agriculture Preservation District.</td><td>Use <a href="https://www.brown.sd.us/sites/default/files/2025-12/TITLE%204%20%20%20%20%20ZONING%20-2025.pdf" target="_blank" rel="noopener">Title 4, Chapter 4.06</a> for permitted uses, lot area, setbacks, and conditional uses.</td></tr>
+            <tr><td>M-AG</td><td>Brown County: Mini-Agriculture District; Aberdeen also uses M-AG under its own city code.</td><td>Do not transfer county standards to the city. Compare Brown County Chapter 4.07 with <a href="https://library.municode.com/sd/aberdeen/codes/code_of_ordinances?nodeId=PTIICOOR_CH60ZO" target="_blank" rel="noopener">Aberdeen Chapter 60</a>.</td></tr>
+            <tr><td>R-1 / R-2</td><td>Brown County: Residential and Planned Mobile Home Park. Aberdeen: Low- and Medium-Density Residential. Groton's map labels R-1 Residential and R-2 Mobile Home.</td><td>These are not universal “single-family / multifamily” labels. Check the controlling jurisdiction before describing allowed housing types.</td></tr>
+            <tr><td>C / HC</td><td>Brown County: Commercial and Highway Commercial. Aberdeen uses C-1, C-2, and C-3; its HC designation means Health Care.</td><td>“HC” is a notable conflict: highway commercial in Brown County, health care in Aberdeen.</td></tr>
+            <tr><td>L-I / H-I</td><td>Brown County: Light Industrial and Heavy Industrial.</td><td>Performance standards and uses are set out in Brown County Chapters 4.15, 4.16, 4.30, and 4.31.</td></tr>
+            <tr><td>CN / FP</td><td>Brown County treats Conservation (CN) and Floodplain (FP) as separate districts. Spink County also uses FP.</td><td>Do not combine these into “CN-FL.” Floodplain controls depend on the official zoning map and applicable flood-hazard mapping.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="knowledge-note"><strong>Planning reference, not a legal determination.</strong> Maps and online codes can lag amendments. Confirm parcel jurisdiction, current zoning, permitted uses, setbacks, and application requirements with the responsible city or county office before acquisition, design, permitting, or construction.</div>
+    </section>
   </main>
 
   <footer>
@@ -223,7 +325,7 @@ function openZoningSection(){
   window.scrollTo(0,0);
   if(!zoningInitialized){
     zoningInitialized = true;
-    loadMap('brown', false);
+    loadMap('brown');
   }
 }
 function closeZoningSection(){
@@ -239,6 +341,8 @@ const IMG_BROWN = "assets/brown-county-zoning-full.jpg";
 const IMG_BROWN_PREVIEW = "assets/brown-county-zoning-preview.jpg";
 const IMG_ABERDEEN = "assets/aberdeen-zoning-full.jpg";
 const IMG_ABERDEEN_PREVIEW = "assets/aberdeen-zoning-preview.jpg";
+const IMG_GROTON = "assets/groton-zoning-full.jpg";
+const IMG_GROTON_PREVIEW = "assets/groton-zoning-preview.jpg";
 
 const LEGENDS = {
   brown: {
@@ -288,27 +392,54 @@ const LEGENDS = {
         ["R-5", "Trailers / Trailer Park / Planned Res.", "#b85f14"]
       ]}
     ]
+  },
+  groton: {
+    title: "City of Groton, SD",
+    groups: [
+      { name: "City Zoning Classes", items: [
+        ["R-1", "Residential", "#fff59a"],
+        ["R-2", "Mobile Home", "#f6b3bb"],
+        ["R-3", "Residential", "#ed8f76"],
+        ["C-1", "Commercial", "#d8f3c4"],
+        ["C-2", "Commercial", "#a7edba"],
+        ["HC", "Highway Commercial", "#f3a3d4"],
+        ["I", "Industrial", "#b9b9ee"],
+        ["AG", "Agricultural Fringe", "#f5cece"]
+      ]}
+    ]
+  }
+};
+
+const MAPS = {
+  brown: {
+    full: IMG_BROWN, preview: IMG_BROWN_PREVIEW,
+    width: 2742, height: 3600,
+    status: "Brown County, SD — Official Zoning Map",
+    download: "brown_county_zoning.jpg"
+  },
+  aberdeen: {
+    full: IMG_ABERDEEN, preview: IMG_ABERDEEN_PREVIEW,
+    width: 3600, height: 2700,
+    status: "City of Aberdeen, SD — Zoning Map",
+    download: "aberdeen_zoning.jpg"
+  },
+  groton: {
+    full: IMG_GROTON, preview: IMG_GROTON_PREVIEW,
+    width: 3600, height: 3086,
+    status: "City of Groton, SD — Official Zoning Map",
+    download: "groton_zoning.jpg"
   }
 };
 
 /* ================== STATE ================== */
 let current = 'brown';
-let sync = false;
 
-const state = {
-  brown:   { scale: 1, x: 0, y: 0 },
-  compare: { scale: 1, x: 0, y: 0 }
-};
+const state = { scale: 1, x: 0, y: 0 };
 
 const viewport = document.getElementById('viewport');
 const stage = document.getElementById('stage');
 const mapImg = document.getElementById('mapImg');
 
-const compareViewport = document.getElementById('compareViewport');
-const compareStage = document.getElementById('compareStage');
-const compareImg = document.getElementById('compareImg');
-
-const main = document.getElementById('main');
 const zoomLabel = document.getElementById('zoomLabel');
 const footStatus = document.getElementById('footStatus');
 const legendBody = document.getElementById('legendBody');
@@ -317,13 +448,12 @@ const hint = document.getElementById('hint');
 
 /* ================== IMAGE LOAD ================== */
 function srcFor(key, full = false){
-  if(key === 'brown') return full ? IMG_BROWN : IMG_BROWN_PREVIEW;
-  return full ? IMG_ABERDEEN : IMG_ABERDEEN_PREVIEW;
+  return full ? MAPS[key].full : MAPS[key].preview;
 }
 
-const fullResolutionReady = { brown:false, aberdeen:false };
-const fullResolutionLoading = { brown:false, aberdeen:false };
-const fullResolutionTargets = { brown:new Set(), aberdeen:new Set() };
+const fullResolutionReady = { brown:false, aberdeen:false, groton:false };
+const fullResolutionLoading = { brown:false, aberdeen:false, groton:false };
+const fullResolutionTargets = { brown:new Set(), aberdeen:new Set(), groton:new Set() };
 
 function requestFullResolution(key, target){
   fullResolutionTargets[key].add(target);
@@ -344,8 +474,10 @@ function requestFullResolution(key, target){
       el.dataset.quality = 'full';
       el.src = full.src;
     });
-    footStatus.dataset.quality = 'full';
-    footStatus.textContent = footStatus.textContent.replace(' — quick preview', '') + ' — full resolution';
+    if(current === key){
+      footStatus.dataset.quality = 'full';
+      footStatus.textContent = footStatus.textContent.replace(' — quick preview', '') + ' — full resolution';
+    }
   };
   full.src = srcFor(key, true);
 }
@@ -356,53 +488,24 @@ function deferFullResolution(key, target){
   else setTimeout(start, 900);
 }
 
-function loadMap(key, compareMode){
-  if(!compareMode){
-    current = key;
-    mapImg.width = key === 'brown' ? 2742 : 3600;
-    mapImg.height = key === 'brown' ? 3600 : 2700;
-    mapImg.dataset.mapKey = key;
-    mapImg.dataset.quality = 'preview';
-    mapImg.onload = () => {
-      if(mapImg.dataset.quality !== 'preview') return;
-      fitToView('brown_view');
-      deferFullResolution(key, mapImg);
-    };
-    mapImg.src = srcFor(key);
-    footStatus.textContent = (key==='brown' ? LEGENDS.brown.title + " — Official Zoning Map" : LEGENDS.aberdeen.title + " — Zoning Map") + " — quick preview";
-    renderLegend(key);
-    document.getElementById('tabBrown').classList.toggle('active', key==='brown');
-    document.getElementById('tabAberdeen').classList.toggle('active', key==='aberdeen');
-    document.getElementById('tabCompare').classList.toggle('active', false);
-    main.classList.remove('compare');
-  } else {
-    mapImg.width = 2742;
-    mapImg.height = 3600;
-    compareImg.width = 3600;
-    compareImg.height = 2700;
-    mapImg.dataset.mapKey = 'brown';
-    compareImg.dataset.mapKey = 'aberdeen';
-    mapImg.dataset.quality = 'preview';
-    compareImg.dataset.quality = 'preview';
-    mapImg.onload = () => {
-      if(mapImg.dataset.quality !== 'preview') return;
-      fitToView('brown_view');
-      deferFullResolution('brown', mapImg);
-    };
-    compareImg.onload = () => {
-      if(compareImg.dataset.quality !== 'preview') return;
-      fitToView('compare_view');
-      deferFullResolution('aberdeen', compareImg);
-    };
-    mapImg.src = srcFor('brown');
-    compareImg.src = srcFor('aberdeen');
-    footStatus.textContent = "Comparing: Brown County (left) vs City of Aberdeen (right) — quick previews";
-    document.getElementById('tabBrown').classList.toggle('active', false);
-    document.getElementById('tabAberdeen').classList.toggle('active', false);
-    document.getElementById('tabCompare').classList.toggle('active', true);
-    main.classList.add('compare');
-    renderLegendCombined();
-  }
+function loadMap(key){
+  const config = MAPS[key];
+  current = key;
+  mapImg.width = config.width;
+  mapImg.height = config.height;
+  mapImg.dataset.mapKey = key;
+  mapImg.dataset.quality = 'preview';
+  mapImg.onload = () => {
+    if(mapImg.dataset.quality !== 'preview') return;
+    fitToView();
+    deferFullResolution(key, mapImg);
+  };
+  mapImg.src = config.preview;
+  footStatus.textContent = config.status + " — quick preview";
+  renderLegend(key);
+  document.getElementById('tabBrown').classList.toggle('active', key==='brown');
+  document.getElementById('tabAberdeen').classList.toggle('active', key==='aberdeen');
+  document.getElementById('tabGroton').classList.toggle('active', key==='groton');
 }
 
 /* ================== PAN/ZOOM ENGINE ================== */
@@ -411,13 +514,12 @@ function makeApplier(st, stageEl){
     stageEl.style.transform = `translate(${st.x}px, ${st.y}px) scale(${st.scale})`;
   };
 }
-const applyBrown = makeApplier(state.brown, stage);
-const applyCompare = makeApplier(state.compare, compareStage);
+const applyMap = makeApplier(state, stage);
 
-function fitToView(which){
-  const vp = which === 'brown_view' ? viewport : compareViewport;
-  const img = which === 'brown_view' ? mapImg : compareImg;
-  const st = which === 'brown_view' ? state.brown : state.compare;
+function fitToView(){
+  const vp = viewport;
+  const img = mapImg;
+  const st = state;
   if(!img.naturalWidth) return;
   const vw = vp.clientWidth, vh = vp.clientHeight;
   // Preview files are smaller than the full maps, but render at the full map's
@@ -429,12 +531,12 @@ function fitToView(which){
   st.scale = scale;
   st.x = (vw - mapWidth*scale)/2;
   st.y = (vh - mapHeight*scale)/2;
-  (which==='brown_view'?applyBrown:applyCompare)();
+  applyMap();
   updateZoomLabel();
 }
 
 function updateZoomLabel(){
-  zoomLabel.textContent = Math.round(state.brown.scale*100) + "%";
+  zoomLabel.textContent = Math.round(state.scale*100) + "%";
 }
 
 function zoomAt(st, stageEl, vp, img, factor, clientX, clientY){
@@ -450,18 +552,17 @@ function zoomAt(st, stageEl, vp, img, factor, clientX, clientY){
   st.x = mx - imgX*newScale;
   st.y = my - imgY*newScale;
   st.scale = newScale;
-  (stageEl===stage?applyBrown:applyCompare)();
+  applyMap();
   updateZoomLabel();
 }
 
-function attachPanZoom(vp, stageEl, st, img, mirrorTo){
+function attachPanZoom(vp, stageEl, st, img){
   let dragging=false, lastX=0,lastY=0;
 
   vp.addEventListener('wheel', e=>{
     e.preventDefault();
     const factor = e.deltaY < 0 ? 1.15 : 1/1.15;
     zoomAt(st, stageEl, vp, img, factor, e.clientX, e.clientY);
-    if(sync && mirrorTo) syncMirror(vp, mirrorTo);
   }, {passive:false});
 
   vp.addEventListener('mousedown', e=>{
@@ -473,14 +574,12 @@ function attachPanZoom(vp, stageEl, st, img, mirrorTo){
     const dx = e.clientX-lastX, dy = e.clientY-lastY;
     lastX = e.clientX; lastY = e.clientY;
     st.x += dx; st.y += dy;
-    (stageEl===stage?applyBrown:applyCompare)();
-    if(sync && mirrorTo) syncMirror(vp, mirrorTo);
+    applyMap();
   });
   window.addEventListener('mouseup', ()=>{ dragging=false; vp.classList.remove('grabbing'); });
 
   vp.addEventListener('dblclick', ()=>{
-    fitToView(vp===viewport?'brown_view':'compare_view');
-    if(sync && mirrorTo) syncMirror(vp, mirrorTo);
+    fitToView();
   });
 
   // touch support (basic pinch + pan)
@@ -500,90 +599,63 @@ function attachPanZoom(vp, stageEl, st, img, mirrorTo){
       const dy = e.touches[0].clientY - touchState.y;
       touchState.x = e.touches[0].clientX; touchState.y = e.touches[0].clientY;
       st.x += dx; st.y += dy;
-      (stageEl===stage?applyBrown:applyCompare)();
+      applyMap();
     } else if(touchState.mode==='pinch' && e.touches.length===2){
       const d = dist(e.touches[0], e.touches[1]);
       const factor = d/touchState.d;
       touchState.d = d;
       zoomAt(st, stageEl, vp, img, factor, touchState.midX, touchState.midY);
     }
-    if(sync && mirrorTo) syncMirror(vp, mirrorTo);
   }, {passive:true});
   vp.addEventListener('touchend', ()=>{ touchState=null; });
 }
 function dist(t1,t2){ return Math.hypot(t1.clientX-t2.clientX, t1.clientY-t2.clientY); }
 
-function syncMirror(fromVp, toKey){
-  // copy scale + relative offset ratio to other pane
-  if(fromVp === viewport){
-    state.compare.scale = state.brown.scale;
-    state.compare.x = state.brown.x;
-    state.compare.y = state.brown.y;
-    applyCompare();
-  } else {
-    state.brown.scale = state.compare.scale;
-    state.brown.x = state.compare.x;
-    state.brown.y = state.compare.y;
-    applyBrown();
-  }
-  updateZoomLabel();
-}
-
-attachPanZoom(viewport, stage, state.brown, mapImg, 'compare');
-attachPanZoom(compareViewport, compareStage, state.compare, compareImg, 'brown');
+attachPanZoom(viewport, stage, state, mapImg);
 
 /* ================== UI HOOKUPS ================== */
-document.getElementById('tabBrown').onclick = ()=>loadMap('brown', false);
-document.getElementById('tabAberdeen').onclick = ()=>loadMap('aberdeen', false);
-document.getElementById('tabCompare').onclick = ()=>loadMap(null, true);
+document.getElementById('tabBrown').onclick = ()=>loadMap('brown');
+document.getElementById('tabAberdeen').onclick = ()=>loadMap('aberdeen');
+document.getElementById('tabGroton').onclick = ()=>loadMap('groton');
 
 document.getElementById('zoomIn').onclick = ()=>{
-  const vp = main.classList.contains('compare') ? viewport : viewport;
   const rect = viewport.getBoundingClientRect();
-  zoomAt(state.brown, stage, viewport, mapImg, 1.25, rect.left+rect.width/2, rect.top+rect.height/2);
-  if(sync) syncMirror(viewport,'compare');
+  zoomAt(state, stage, viewport, mapImg, 1.25, rect.left+rect.width/2, rect.top+rect.height/2);
 };
 document.getElementById('zoomOut').onclick = ()=>{
   const rect = viewport.getBoundingClientRect();
-  zoomAt(state.brown, stage, viewport, mapImg, 1/1.25, rect.left+rect.width/2, rect.top+rect.height/2);
-  if(sync) syncMirror(viewport,'compare');
+  zoomAt(state, stage, viewport, mapImg, 1/1.25, rect.left+rect.width/2, rect.top+rect.height/2);
 };
-document.getElementById('fitBtn').onclick = ()=>{ fitToView('brown_view'); if(main.classList.contains('compare')) fitToView('compare_view'); };
-document.getElementById('resetBtn').onclick = ()=>{ fitToView('brown_view'); if(main.classList.contains('compare')) fitToView('compare_view'); };
+document.getElementById('fitBtn').onclick = fitToView;
+document.getElementById('resetBtn').onclick = fitToView;
 
 document.getElementById('toggleLegend').onchange = (e)=>{
   legend.classList.toggle('hidden', !e.target.checked);
   window.dispatchEvent(new Event('resize'));
 };
 
-document.getElementById('rotateLock').onclick = (e)=>{
-  sync = !sync;
-  e.target.style.background = sync ? 'var(--accent)' : '';
-  e.target.style.color = sync ? '#1a1200' : '';
-  if(sync) syncMirror(viewport,'compare');
-};
-
 document.getElementById('downloadBtn').onclick = ()=>{
   const a = document.createElement('a');
-  a.href = current==='brown' ? IMG_BROWN : IMG_ABERDEEN;
-  a.download = (current==='brown' ? 'brown_county_zoning' : 'aberdeen_zoning') + '.jpg';
+  a.href = MAPS[current].full;
+  a.download = MAPS[current].download;
   a.click();
 };
 
 const BEACON_URL = "https://beacon.schneidercorp.com/Application.aspx?AppID=68&LayerID=436&PageTypeID=1&PageID=915";
+const EDMUNDS_URL = "https://www.1stdistrict.org/edmundsts/";
 const ARCGIS_URL = "https://experience.arcgis.com/experience/0e166ed44a684f51ae9f7d2fe6d54aed/";
 
 document.getElementById('beaconBtn').onclick = ()=>{
   window.open(BEACON_URL, '_blank', 'noopener');
 };
+document.getElementById('edmundsBtn').onclick = ()=>{
+  window.open(EDMUNDS_URL, '_blank', 'noopener');
+};
 document.getElementById('arcgisBtn').onclick = ()=>{
   window.open(ARCGIS_URL, '_blank', 'noopener');
 };
 
-window.addEventListener('resize', ()=>{
-  fitToView('brown_view');
-  if(main.classList.contains('compare')) fitToView('compare_view');
-});
+window.addEventListener('resize', fitToView);
 
 setTimeout(()=>{ hint.style.opacity = 0; }, 4500);
 
@@ -604,25 +676,6 @@ function renderLegend(key){
     return `<div class="legend-section"><h2>${g.name}</h2>${rows}</div>`;
   }).join('');
 }
-function renderLegendCombined(){
-  document.getElementById('legendActiveMap').textContent = "Comparing both keys — codes differ by jurisdiction";
-  const sharedCodes = ["M","R-1","HC","R-2","R-3","M-AG"];
-  const warning = `<div style="background:#3a2a12;border:1px solid #6b4a1f;border-radius:8px;padding:10px;margin-bottom:14px;font-size:12px;color:#e8b878;">
-    ⚠️ <strong>${sharedCodes.join(', ')}</strong> appear in <em>both</em> keys but mean different things depending on jurisdiction — always check which map you're reading.
-  </div>`;
-  legendBody.innerHTML = warning +
-    `<div class="legend-section"><h2>${LEGENDS.brown.title}</h2>` +
-    LEGENDS.brown.groups[0].items.map(([code,desc,color])=>`
-      <div class="legend-item" data-code="${code.toLowerCase()}" data-desc="${desc.toLowerCase()}">
-        ${swatchHtml(color)}<span class="code">${code}</span><span class="desc">${desc}</span>
-      </div>`).join('') + `</div>` +
-    `<div class="legend-section"><h2>${LEGENDS.aberdeen.title}</h2>` +
-    LEGENDS.aberdeen.groups[0].items.map(([code,desc,color])=>`
-      <div class="legend-item" data-code="${code.toLowerCase()}" data-desc="${desc.toLowerCase()}">
-        ${swatchHtml(color)}<span class="code">${code}</span><span class="desc">${desc}</span>
-      </div>`).join('') + `</div>`;
-}
-
 document.getElementById('legendSearch').addEventListener('input', (e)=>{
   const q = e.target.value.toLowerCase().trim();
   document.querySelectorAll('.legend-item').forEach(el=>{
