@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%22 y=%2268%22 font-size=%2270%22 text-anchor=%22middle%22>🗺️</text></svg>">
+<title>Aberdeen &amp; Brown County, SD — GIS Hub</title>
+<script type="module" src="https://js.arcgis.com/5.1/embeddable-components/"></script>
+<style>
+  :root{
+    --bg:#14161a; --panel:#1e2126; --panel2:#262a31; --accent:#e8912d;
+    --text:#eee; --muted:#9aa0a8; --border:#3a3f47;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;}
+
+  header{background:var(--panel);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:20;}
+  header h1{font-size:18px;margin:0;font-weight:600;letter-spacing:.2px;}
+  header h1 span{color:var(--accent);}
+  nav{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap;}
+  nav a{color:var(--text);background:var(--panel2);border:1px solid var(--border);padding:8px 14px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600;transition:border-color .15s;}
+  nav a:hover{border-color:var(--accent);}
+  nav a.primary{background:var(--accent);color:#1a1200;border-color:var(--accent);}
+
+  main{max-width:1100px;margin:0 auto;padding:28px 20px 60px;}
+  .intro{margin-bottom:22px;}
+  .intro h2{font-size:22px;margin:0 0 8px;}
+  .intro p{color:var(--muted);font-size:14px;line-height:1.5;max-width:760px;margin:0;}
+
+  .map-wrap{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:16px;box-shadow:0 8px 30px rgba(0,0,0,.35);}
+  arcgis-embedded-map{display:block;width:100%;height:820px;border-radius:8px;overflow:hidden;border:1px solid var(--border);}
+  .map-toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px;}
+  .map-toolbar .map-actions{display:flex;gap:8px;flex-wrap:wrap;}
+  .map-toolbar button, .map-toolbar a.btn{background:var(--panel2);border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+  .map-toolbar button:hover, .map-toolbar a.btn:hover{border-color:var(--accent);}
+  .map-toolbar .hint{color:var(--muted);font-size:12px;}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:28px;}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px;}
+  .card h3{margin:0 0 8px;font-size:15px;}
+  .card p{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 14px;}
+  .card a{color:var(--accent);text-decoration:none;font-size:13px;font-weight:700;}
+  .card a:hover{text-decoration:underline;}
+
+  footer{padding:20px 24px;text-align:center;color:var(--muted);font-size:11px;border-top:1px solid var(--border);}
+
+  @media (max-width:640px){
+    arcgis-embedded-map{height:460px;}
+  }
+
+  :root{
+    --bg:#14161a; --panel:#1e2126; --panel2:#262a31; --accent:#e8912d;
+    --text:#eee; --muted:#9aa0a8; --border:#3a3f47;
+  }
+#zoningSection #app {display:flex;flex-direction:column;height:100vh;}
+#zoningSection header {background:var(--panel);border-bottom:1px solid var(--border);padding:10px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;z-index:20;}
+#zoningSection header h1 {font-size:16px;margin:0;font-weight:600;letter-spacing:.2px;}
+#zoningSection header h1 span {color:var(--accent);}
+#zoningSection .maptabs {display:flex;gap:6px;background:var(--panel2);padding:4px;border-radius:8px;}
+#zoningSection .maptabs button {background:transparent;border:none;color:var(--muted);padding:7px 14px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600;}
+#zoningSection .maptabs button.active {background:var(--accent);color:#1a1200;}
+#zoningSection .toolbar {display:flex;gap:8px;align-items:center;margin-left:auto;flex-wrap:wrap;}
+#zoningSection .toolbar button {background:var(--panel2);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:6px;cursor:pointer;font-size:13px;display:flex;align-items:center;gap:6px;}
+#zoningSection .toolbar button:hover {border-color:var(--accent);}
+#zoningSection .toolbar input[type=range] {width:110px;accent-color:var(--accent);}
+#zoningSection .toolbar label {font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;}
+#zoningSection #main {flex:1;display:flex;position:relative;overflow:hidden;}
+#zoningSection #viewport {flex:1;position:relative;overflow:hidden;background:#0b0c0e;cursor:grab;
+    background-image:
+      linear-gradient(45deg,#101215 25%,transparent 25%),
+      linear-gradient(-45deg,#101215 25%,transparent 25%),
+      linear-gradient(45deg,transparent 75%,#101215 75%),
+      linear-gradient(-45deg,transparent 75%,#101215 75%);
+    background-size:24px 24px;
+    background-position:0 0,0 12px,12px -12px,-12px 0px;
+  }
+#zoningSection #viewport.grabbing {cursor:grabbing;}
+#zoningSection #stage {position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform;}
+#zoningSection #stage img {display:block;user-select:none;-webkit-user-drag:none;pointer-events:none;}
+#zoningSection /* Compare mode (side by side) */
+  #main.compare #viewport {width:50%;}
+#zoningSection #compareViewport {display:none;width:50%;position:relative;overflow:hidden;background:#0b0c0e;border-left:1px solid var(--border);cursor:grab;}
+#zoningSection #main.compare #compareViewport {display:block;}
+#zoningSection #compareStage {position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform;}
+#zoningSection #compareStage img {display:block;user-select:none;-webkit-user-drag:none;pointer-events:none;}
+#zoningSection /* Overlay (blend) mode */
+  #overlayImg {position:absolute;top:0;left:0;opacity:0;pointer-events:none;mix-blend-mode:normal;}
+#zoningSection .float-controls {position:absolute;bottom:16px;left:16px;display:flex;flex-direction:column;gap:6px;z-index:10;}
+#zoningSection .float-controls button {width:38px;height:38px;background:rgba(30,33,38,.9);border:1px solid var(--border);color:var(--text);border-radius:8px;font-size:18px;cursor:pointer;backdrop-filter:blur(4px);}
+#zoningSection .float-controls button:hover {border-color:var(--accent);}
+#zoningSection #zoomLabel {position:absolute;bottom:16px;right:16px;background:rgba(30,33,38,.9);border:1px solid var(--border);padding:6px 10px;border-radius:8px;font-size:12px;color:var(--muted);z-index:10;}
+#zoningSection /* Legend sidebar */
+  #legend {width:280px;background:var(--panel);border-left:1px solid var(--border);padding:14px;overflow-y:auto;flex-shrink:0;transition:margin-right .2s;}
+#zoningSection #legend.hidden {display:none;}
+#zoningSection #legend h2 {font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:0 0 10px;}
+#zoningSection #legend input[type=search] {width:100%;padding:8px 10px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-size:13px;margin-bottom:10px;}
+#zoningSection .legend-item {display:flex;align-items:center;gap:10px;padding:6px 4px;border-radius:6px;cursor:pointer;font-size:13px;}
+#zoningSection .legend-item:hover {background:var(--panel2);}
+#zoningSection .legend-item.dim {opacity:.25;}
+#zoningSection .swatch {width:18px;height:18px;border-radius:4px;flex-shrink:0;border:1px solid rgba(255,255,255,.25);}
+#zoningSection .legend-item .code {font-weight:700;min-width:56px;display:inline-block;}
+#zoningSection .legend-item .desc {color:var(--muted);}
+#zoningSection .legend-section {margin-bottom:14px;}
+#zoningSection footer {background:var(--panel);border-top:1px solid var(--border);padding:6px 16px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;}
+#zoningSection .hint {position:absolute;top:14px;left:50%;transform:translateX(-50%);background:rgba(30,33,38,.9);border:1px solid var(--border);padding:6px 12px;border-radius:20px;font-size:12px;color:var(--muted);z-index:10;pointer-events:none;transition:opacity .5s;}
+#zoningSection ::-webkit-scrollbar {width:9px;}
+#zoningSection ::-webkit-scrollbar-thumb {background:#40454d;border-radius:5px;}
+</style>
+</head>
+<body>
+<div id="zoningSection" style="display:none;position:fixed;inset:0;z-index:9999;background:#14161a;">
+<div id="app">
+  <header>
+    <h1><a href="#" onclick="closeZoningSection();return false;" style="color:var(--muted);text-decoration:none;font-size:13px;font-weight:600;margin-right:14px;">← Home</a>Zoning <span>Viewer</span></h1>
+    <div class="maptabs">
+      <button id="tabBrown" class="active">Brown County</button>
+      <button id="tabAberdeen">City of Aberdeen</button>
+      <button id="tabCompare">Compare</button>
+    </div>
+    <div class="toolbar">
+      <label><input type="checkbox" id="toggleLegend" checked> Legend</label>
+      <button id="rotateLock" title="Sync compare pan/zoom">🔗 Sync</button>
+      <button id="resetBtn">⤢ Reset View</button>
+      <button id="downloadBtn">⬇ Save current PNG</button>
+      <button id="beaconBtn" title="Open Brown County Beacon parcel viewer">🗺 Beacon (Parcels)</button>
+      <button id="arcgisBtn" title="Open City of Aberdeen GIS map">🏙 Aberdeen GIS</button>
+    </div>
+  </header>
+  <div id="main">
+    <div id="viewport">
+      <div class="hint" id="hint">Scroll / pinch to zoom &nbsp;•&nbsp; drag to pan &nbsp;•&nbsp; double‑click to reset</div>
+      <div id="stage">
+        <img id="mapImg" src="" alt="Zoning map" decoding="async">
+      </div>
+      <div class="float-controls">
+        <button id="zoomIn">+</button>
+        <button id="zoomOut">−</button>
+        <button id="fitBtn">⤢</button>
+      </div>
+      <div id="zoomLabel">100%</div>
+    </div>
+    <div id="compareViewport">
+      <div id="compareStage">
+        <img id="compareImg" src="" alt="Compare map" decoding="async">
+      </div>
+    </div>
+    <div id="legend">
+      <h2 style="margin-bottom:2px;">Legend Reference</h2>
+      <div id="legendActiveMap" style="font-size:12px;color:var(--accent);font-weight:700;margin-bottom:10px;letter-spacing:.3px;">Brown County, SD</div>
+      <input type="search" id="legendSearch" placeholder="Search zoning code or description…">
+      <div id="legendBody"></div>
+    </div>
+  </div>
+  <footer>
+    <span id="footStatus">Brown County, SD — Official Zoning Map</span>
+    <span>For parcel-level lookup (owner, acreage, address), use the Beacon / Aberdeen GIS buttons above → official county/city data</span>
+  </footer>
+</div>
+</div>
+  <header>
+    <h1>Aberdeen &amp; Brown County <span>GIS Hub</span></h1>
+    <nav>
+      <a href="#" onclick="openZoningSection();return false;">🗺️ Zoning Map Viewer</a>
+      <a href="https://beacon.schneidercorp.com/Application.aspx?AppID=68&LayerID=436&PageTypeID=1&PageID=915" target="_blank" rel="noopener">Beacon Parcels ↗</a>
+      <a href="https://experience.arcgis.com/experience/0e166ed44a684f51ae9f7d2fe6d54aed/" target="_blank" rel="noopener">Aberdeen GIS ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h2>Infrastructure &amp; Environmental Screening Map</h2>
+      <p>Live ArcGIS map for Aberdeen, SD and the surrounding Brown County area. Pan, zoom, and use the legend and bookmarks below — click <strong>Full Screen</strong> for a larger view, or <strong>Open with Layers</strong> to access the full ArcGIS Map Viewer with layer controls. For zoning-specific reference, use the Zoning Map Viewer — a dedicated offline-friendly comparison tool for the official Brown County and City of Aberdeen zoning maps.</p>
+    </div>
+
+    <div class="map-wrap">
+      <div class="map-toolbar">
+        <span class="hint">Tip: use Full Screen for the best view on smaller windows.</span>
+        <div class="map-actions">
+          <a class="btn" href="fullscreen-map.html">⛶ Full Screen Page</a>
+          <a class="btn" href="https://www.arcgis.com/apps/mapviewer/index.html?webmap=f6c1bdd50de24b369934cf3c94c475dd&center=-98.4880731,45.465408330081374&scale=577790.554289" target="_blank" rel="noopener">🧭 Open with Layers ↗</a>
+        </div>
+      </div>
+      <arcgis-embedded-map
+        style="height:820px;width:100%;"
+        item-id="f6c1bdd50de24b369934cf3c94c475dd"
+        theme="dark"
+        share-enabled
+        basemap-gallery-enabled
+        time-zone-label-enabled
+        center="-98.4880731,45.465408330081374"
+        scale="577790.554289"
+        portal-url="https://www.arcgis.com">
+      </arcgis-embedded-map>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>🗺️ Zoning Map Viewer</h3>
+        <p>Pan/zoom, side-by-side compare, and a searchable legend for the official Brown County and City of Aberdeen zoning maps.</p>
+        <a href="#" onclick="openZoningSection();return false;">Open viewer →</a>
+      </div>
+      <div class="card">
+        <h3>📋 Beacon — Parcel Data</h3>
+        <p>Official Brown County parcel lookup: ownership, acreage, assessed value, and property records.</p>
+        <a href="https://beacon.schneidercorp.com/Application.aspx?AppID=68&LayerID=436&PageTypeID=1&PageID=915" target="_blank" rel="noopener">Open Beacon ↗</a>
+      </div>
+      <div class="card">
+        <h3>🏙️ City of Aberdeen GIS</h3>
+        <p>The City's interactive GIS map experience for Aberdeen-specific layers and data.</p>
+        <a href="https://experience.arcgis.com/experience/0e166ed44a684f51ae9f7d2fe6d54aed/" target="_blank" rel="noopener">Open Aberdeen GIS ↗</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Aberdeen &amp; Brown County, SD — GIS resources hub • Zoning maps sourced from official county/city PDFs • Live map powered by Esri ArcGIS
+  </footer>
+<script>
+let zoningInitialized = false;
+function openZoningSection(){
+  document.getElementById('zoningSection').style.display = 'block';
+  document.body.style.overflow = 'hidden';
+  window.scrollTo(0,0);
+  if(!zoningInitialized){
+    zoningInitialized = true;
+    loadMap('brown', false);
+  }
+}
+function closeZoningSection(){
+  document.getElementById('zoningSection').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+</script>
+<script>
+
+/* ================== DATA ================== */
+const IMG_BROWN = "assets/brown-county-zoning-full.jpg";
+const IMG_BROWN_PREVIEW = "assets/brown-county-zoning-preview.jpg";
+const IMG_ABERDEEN = "assets/aberdeen-zoning-full.jpg";
+const IMG_ABERDEEN_PREVIEW = "assets/aberdeen-zoning-preview.jpg";
+
+const LEGENDS = {
+  brown: {
+    title: "Brown County, SD",
+    groups: [
+      { name: "County Zoning Classes", items: [
+        ["AG-P", "Agricultural Preservation", "#f5eeda"],
+        ["AG-P2", "Water", "#bcdff0"],
+        ["M-AG", "Mini Agricultural District", "#c9b48a"],
+        ["CN", "Conservation District", "#cfead0"],
+        ["CN-SL", "Conservation District Refuge", "#b9b593"],
+        ["RC", "Recreation District", "#f3ef9a"],
+        ["C", "Commercial District", "#ef9a9a"],
+        ["HC", "Highway Commercial District", "#e7a6c4"],
+        ["L-I", "Light Industrial", "#8a7355"],
+        ["H-I", "Heavy Industrial District", "#6b4a35"],
+        ["M", "Municipal", "#c9c9c9"],
+        ["R-1", "Residential District", "#f6cfae"],
+        ["R-2", "Planned Mobile Home Park District", "#f4a6c1"],
+        ["R-3", "Lake Front Residential", "#e8622f"],
+        ["RU", "Rural-Urban", "#3355a8"],
+        ["NC", "Non-County Jurisdiction", "#ffffff"],
+        ["ROW", "Right-of-Way", "#ffe98a"]
+      ]}
+    ]
+  },
+  aberdeen: {
+    title: "City of Aberdeen, SD",
+    groups: [
+      { name: "City Zoning Classes", items: [
+        ["A-1", "Agricultural", "#f0efc8"],
+        ["A-2", "Green Belt", "#cfe6c0"],
+        ["M-AG", "Miniature Agricultural", "#cbb98f"],
+        ["C-1", "Neighborhood Commercial", "#f3b3b0"],
+        ["C-2", "Highway Commercial", "#e46a63"],
+        ["C-3", "Central Business", "#8a1f1f"],
+        ["HC", "Health Care", "#5a83b5"],
+        ["I-1", "Industrial Park", "#b6a1c8"],
+        ["I-2", "Unrestricted Industrial", "#7d3f96"],
+        ["M", "Municipal / County / State Use", "#bcbcbc"],
+        ["R-1", "Low Density Residential", "#f7e79a"],
+        ["R-2", "Medium Density Residential", "#e9d465"],
+        ["R-2 (5'S)", "Medium Density Res., 5-ft side setbacks", "#d8c24c"],
+        ["R-2A", "Manufactured Housing", "#c9b23a"],
+        ["R-3", "High Density Residential", "#e8a23a"],
+        ["R-4", "Special Density Residential", "#d97a1f"],
+        ["R-5", "Trailers / Trailer Park / Planned Res.", "#b85f14"]
+      ]}
+    ]
+  }
+};
+
+/* ================== STATE ================== */
+let current = 'brown';
+let sync = false;
+
+const state = {
+  brown:   { scale: 1, x: 0, y: 0 },
+  compare: { scale: 1, x: 0, y: 0 }
+};
+
+const viewport = document.getElementById('viewport');
+const stage = document.getElementById('stage');
+const mapImg = document.getElementById('mapImg');
+
+const compareViewport = document.getElementById('compareViewport');
+const compareStage = document.getElementById('compareStage');
+const compareImg = document.getElementById('compareImg');
+
+const main = document.getElementById('main');
+const zoomLabel = document.getElementById('zoomLabel');
+const footStatus = document.getElementById('footStatus');
+const legendBody = document.getElementById('legendBody');
+const legend = document.getElementById('legend');
+const hint = document.getElementById('hint');
+
+/* ================== IMAGE LOAD ================== */
+function srcFor(key, full = false){
+  if(key === 'brown') return full ? IMG_BROWN : IMG_BROWN_PREVIEW;
+  return full ? IMG_ABERDEEN : IMG_ABERDEEN_PREVIEW;
+}
+
+const fullResolutionReady = { brown:false, aberdeen:false };
+const fullResolutionLoading = { brown:false, aberdeen:false };
+const fullResolutionTargets = { brown:new Set(), aberdeen:new Set() };
+
+function requestFullResolution(key, target){
+  fullResolutionTargets[key].add(target);
+  if(fullResolutionReady[key]){
+    target.dataset.quality = 'full';
+    target.src = srcFor(key, true);
+    return;
+  }
+  if(fullResolutionLoading[key]) return;
+  fullResolutionLoading[key] = true;
+  const full = new Image();
+  full.decoding = 'async';
+  full.onload = ()=>{
+    fullResolutionReady[key] = true;
+    fullResolutionLoading[key] = false;
+    fullResolutionTargets[key].forEach(el=>{
+      if(!el.isConnected || el.dataset.mapKey !== key) return;
+      el.dataset.quality = 'full';
+      el.src = full.src;
+    });
+    footStatus.dataset.quality = 'full';
+    footStatus.textContent = footStatus.textContent.replace(' — quick preview', '') + ' — full resolution';
+  };
+  full.src = srcFor(key, true);
+}
+
+function deferFullResolution(key, target){
+  const start = ()=>requestFullResolution(key, target);
+  if('requestIdleCallback' in window) requestIdleCallback(start, {timeout:2500});
+  else setTimeout(start, 900);
+}
+
+function loadMap(key, compareMode){
+  if(!compareMode){
+    current = key;
+    mapImg.width = key === 'brown' ? 2742 : 3600;
+    mapImg.height = key === 'brown' ? 3600 : 2700;
+    mapImg.dataset.mapKey = key;
+    mapImg.dataset.quality = 'preview';
+    mapImg.onload = () => {
+      if(mapImg.dataset.quality !== 'preview') return;
+      fitToView('brown_view');
+      deferFullResolution(key, mapImg);
+    };
+    mapImg.src = srcFor(key);
+    footStatus.textContent = (key==='brown' ? LEGENDS.brown.title + " — Official Zoning Map" : LEGENDS.aberdeen.title + " — Zoning Map") + " — quick preview";
+    renderLegend(key);
+    document.getElementById('tabBrown').classList.toggle('active', key==='brown');
+    document.getElementById('tabAberdeen').classList.toggle('active', key==='aberdeen');
+    document.getElementById('tabCompare').classList.toggle('active', false);
+    main.classList.remove('compare');
+  } else {
+    mapImg.width = 2742;
+    mapImg.height = 3600;
+    compareImg.width = 3600;
+    compareImg.height = 2700;
+    mapImg.dataset.mapKey = 'brown';
+    compareImg.dataset.mapKey = 'aberdeen';
+    mapImg.dataset.quality = 'preview';
+    compareImg.dataset.quality = 'preview';
+    mapImg.onload = () => {
+      if(mapImg.dataset.quality !== 'preview') return;
+      fitToView('brown_view');
+      deferFullResolution('brown', mapImg);
+    };
+    compareImg.onload = () => {
+      if(compareImg.dataset.quality !== 'preview') return;
+      fitToView('compare_view');
+      deferFullResolution('aberdeen', compareImg);
+    };
+    mapImg.src = srcFor('brown');
+    compareImg.src = srcFor('aberdeen');
+    footStatus.textContent = "Comparing: Brown County (left) vs City of Aberdeen (right) — quick previews";
+    document.getElementById('tabBrown').classList.toggle('active', false);
+    document.getElementById('tabAberdeen').classList.toggle('active', false);
+    document.getElementById('tabCompare').classList.toggle('active', true);
+    main.classList.add('compare');
+    renderLegendCombined();
+  }
+}
+
+/* ================== PAN/ZOOM ENGINE ================== */
+function makeApplier(st, stageEl){
+  return function apply(){
+    stageEl.style.transform = `translate(${st.x}px, ${st.y}px) scale(${st.scale})`;
+  };
+}
+const applyBrown = makeApplier(state.brown, stage);
+const applyCompare = makeApplier(state.compare, compareStage);
+
+function fitToView(which){
+  const vp = which === 'brown_view' ? viewport : compareViewport;
+  const img = which === 'brown_view' ? mapImg : compareImg;
+  const st = which === 'brown_view' ? state.brown : state.compare;
+  if(!img.naturalWidth) return;
+  const vw = vp.clientWidth, vh = vp.clientHeight;
+  // Preview files are smaller than the full maps, but render at the full map's
+  // declared dimensions. Fit against those dimensions so both versions begin
+  // perfectly centered and retain the same position when high resolution loads.
+  const mapWidth = Number(img.getAttribute('width')) || img.naturalWidth;
+  const mapHeight = Number(img.getAttribute('height')) || img.naturalHeight;
+  const scale = Math.min(vw/mapWidth, vh/mapHeight) * 0.92;
+  st.scale = scale;
+  st.x = (vw - mapWidth*scale)/2;
+  st.y = (vh - mapHeight*scale)/2;
+  (which==='brown_view'?applyBrown:applyCompare)();
+  updateZoomLabel();
+}
+
+function updateZoomLabel(){
+  zoomLabel.textContent = Math.round(state.brown.scale*100) + "%";
+}
+
+function zoomAt(st, stageEl, vp, img, factor, clientX, clientY){
+  const rect = vp.getBoundingClientRect();
+  const mx = clientX - rect.left, my = clientY - rect.top;
+  const imgX = (mx - st.x)/st.scale;
+  const imgY = (my - st.y)/st.scale;
+  let newScale = st.scale * factor;
+  newScale = Math.max(0.05, Math.min(newScale, 12));
+  if(factor > 1){
+    requestFullResolution(img.dataset.mapKey || current, img);
+  }
+  st.x = mx - imgX*newScale;
+  st.y = my - imgY*newScale;
+  st.scale = newScale;
+  (stageEl===stage?applyBrown:applyCompare)();
+  updateZoomLabel();
+}
+
+function attachPanZoom(vp, stageEl, st, img, mirrorTo){
+  let dragging=false, lastX=0,lastY=0;
+
+  vp.addEventListener('wheel', e=>{
+    e.preventDefault();
+    const factor = e.deltaY < 0 ? 1.15 : 1/1.15;
+    zoomAt(st, stageEl, vp, img, factor, e.clientX, e.clientY);
+    if(sync && mirrorTo) syncMirror(vp, mirrorTo);
+  }, {passive:false});
+
+  vp.addEventListener('mousedown', e=>{
+    dragging = true; lastX = e.clientX; lastY = e.clientY;
+    vp.classList.add('grabbing');
+  });
+  window.addEventListener('mousemove', e=>{
+    if(!dragging) return;
+    const dx = e.clientX-lastX, dy = e.clientY-lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    st.x += dx; st.y += dy;
+    (stageEl===stage?applyBrown:applyCompare)();
+    if(sync && mirrorTo) syncMirror(vp, mirrorTo);
+  });
+  window.addEventListener('mouseup', ()=>{ dragging=false; vp.classList.remove('grabbing'); });
+
+  vp.addEventListener('dblclick', ()=>{
+    fitToView(vp===viewport?'brown_view':'compare_view');
+    if(sync && mirrorTo) syncMirror(vp, mirrorTo);
+  });
+
+  // touch support (basic pinch + pan)
+  let touchState = null;
+  vp.addEventListener('touchstart', e=>{
+    if(e.touches.length===1){
+      touchState = {mode:'pan', x:e.touches[0].clientX, y:e.touches[0].clientY};
+    } else if(e.touches.length===2){
+      const d = dist(e.touches[0], e.touches[1]);
+      touchState = {mode:'pinch', d, midX:(e.touches[0].clientX+e.touches[1].clientX)/2, midY:(e.touches[0].clientY+e.touches[1].clientY)/2};
+    }
+  }, {passive:true});
+  vp.addEventListener('touchmove', e=>{
+    if(!touchState) return;
+    if(touchState.mode==='pan' && e.touches.length===1){
+      const dx = e.touches[0].clientX - touchState.x;
+      const dy = e.touches[0].clientY - touchState.y;
+      touchState.x = e.touches[0].clientX; touchState.y = e.touches[0].clientY;
+      st.x += dx; st.y += dy;
+      (stageEl===stage?applyBrown:applyCompare)();
+    } else if(touchState.mode==='pinch' && e.touches.length===2){
+      const d = dist(e.touches[0], e.touches[1]);
+      const factor = d/touchState.d;
+      touchState.d = d;
+      zoomAt(st, stageEl, vp, img, factor, touchState.midX, touchState.midY);
+    }
+    if(sync && mirrorTo) syncMirror(vp, mirrorTo);
+  }, {passive:true});
+  vp.addEventListener('touchend', ()=>{ touchState=null; });
+}
+function dist(t1,t2){ return Math.hypot(t1.clientX-t2.clientX, t1.clientY-t2.clientY); }
+
+function syncMirror(fromVp, toKey){
+  // copy scale + relative offset ratio to other pane
+  if(fromVp === viewport){
+    state.compare.scale = state.brown.scale;
+    state.compare.x = state.brown.x;
+    state.compare.y = state.brown.y;
+    applyCompare();
+  } else {
+    state.brown.scale = state.compare.scale;
+    state.brown.x = state.compare.x;
+    state.brown.y = state.compare.y;
+    applyBrown();
+  }
+  updateZoomLabel();
+}
+
+attachPanZoom(viewport, stage, state.brown, mapImg, 'compare');
+attachPanZoom(compareViewport, compareStage, state.compare, compareImg, 'brown');
+
+/* ================== UI HOOKUPS ================== */
+document.getElementById('tabBrown').onclick = ()=>loadMap('brown', false);
+document.getElementById('tabAberdeen').onclick = ()=>loadMap('aberdeen', false);
+document.getElementById('tabCompare').onclick = ()=>loadMap(null, true);
+
+document.getElementById('zoomIn').onclick = ()=>{
+  const vp = main.classList.contains('compare') ? viewport : viewport;
+  const rect = viewport.getBoundingClientRect();
+  zoomAt(state.brown, stage, viewport, mapImg, 1.25, rect.left+rect.width/2, rect.top+rect.height/2);
+  if(sync) syncMirror(viewport,'compare');
+};
+document.getElementById('zoomOut').onclick = ()=>{
+  const rect = viewport.getBoundingClientRect();
+  zoomAt(state.brown, stage, viewport, mapImg, 1/1.25, rect.left+rect.width/2, rect.top+rect.height/2);
+  if(sync) syncMirror(viewport,'compare');
+};
+document.getElementById('fitBtn').onclick = ()=>{ fitToView('brown_view'); if(main.classList.contains('compare')) fitToView('compare_view'); };
+document.getElementById('resetBtn').onclick = ()=>{ fitToView('brown_view'); if(main.classList.contains('compare')) fitToView('compare_view'); };
+
+document.getElementById('toggleLegend').onchange = (e)=>{
+  legend.classList.toggle('hidden', !e.target.checked);
+  window.dispatchEvent(new Event('resize'));
+};
+
+document.getElementById('rotateLock').onclick = (e)=>{
+  sync = !sync;
+  e.target.style.background = sync ? 'var(--accent)' : '';
+  e.target.style.color = sync ? '#1a1200' : '';
+  if(sync) syncMirror(viewport,'compare');
+};
+
+document.getElementById('downloadBtn').onclick = ()=>{
+  const a = document.createElement('a');
+  a.href = current==='brown' ? IMG_BROWN : IMG_ABERDEEN;
+  a.download = (current==='brown' ? 'brown_county_zoning' : 'aberdeen_zoning') + '.jpg';
+  a.click();
+};
+
+const BEACON_URL = "https://beacon.schneidercorp.com/Application.aspx?AppID=68&LayerID=436&PageTypeID=1&PageID=915";
+const ARCGIS_URL = "https://experience.arcgis.com/experience/0e166ed44a684f51ae9f7d2fe6d54aed/";
+
+document.getElementById('beaconBtn').onclick = ()=>{
+  window.open(BEACON_URL, '_blank', 'noopener');
+};
+document.getElementById('arcgisBtn').onclick = ()=>{
+  window.open(ARCGIS_URL, '_blank', 'noopener');
+};
+
+window.addEventListener('resize', ()=>{
+  fitToView('brown_view');
+  if(main.classList.contains('compare')) fitToView('compare_view');
+});
+
+setTimeout(()=>{ hint.style.opacity = 0; }, 4500);
+
+/* ================== LEGEND ================== */
+function swatchHtml(color){
+  return `<div class="swatch" style="background:${color}"></div>`;
+}
+function renderLegend(key){
+  const data = LEGENDS[key];
+  document.getElementById('legendActiveMap').textContent = data.title + " — showing this map's key";
+  legendBody.innerHTML = data.groups.map(g=>{
+    const rows = g.items.map(([code,desc,color])=>`
+      <div class="legend-item" data-code="${code.toLowerCase()}" data-desc="${desc.toLowerCase()}">
+        ${swatchHtml(color)}
+        <span class="code">${code}</span>
+        <span class="desc">${desc}</span>
+      </div>`).join('');
+    return `<div class="legend-section"><h2>${g.name}</h2>${rows}</div>`;
+  }).join('');
+}
+function renderLegendCombined(){
+  document.getElementById('legendActiveMap').textContent = "Comparing both keys — codes differ by jurisdiction";
+  const sharedCodes = ["M","R-1","HC","R-2","R-3","M-AG"];
+  const warning = `<div style="background:#3a2a12;border:1px solid #6b4a1f;border-radius:8px;padding:10px;margin-bottom:14px;font-size:12px;color:#e8b878;">
+    ⚠️ <strong>${sharedCodes.join(', ')}</strong> appear in <em>both</em> keys but mean different things depending on jurisdiction — always check which map you're reading.
+  </div>`;
+  legendBody.innerHTML = warning +
+    `<div class="legend-section"><h2>${LEGENDS.brown.title}</h2>` +
+    LEGENDS.brown.groups[0].items.map(([code,desc,color])=>`
+      <div class="legend-item" data-code="${code.toLowerCase()}" data-desc="${desc.toLowerCase()}">
+        ${swatchHtml(color)}<span class="code">${code}</span><span class="desc">${desc}</span>
+      </div>`).join('') + `</div>` +
+    `<div class="legend-section"><h2>${LEGENDS.aberdeen.title}</h2>` +
+    LEGENDS.aberdeen.groups[0].items.map(([code,desc,color])=>`
+      <div class="legend-item" data-code="${code.toLowerCase()}" data-desc="${desc.toLowerCase()}">
+        ${swatchHtml(color)}<span class="code">${code}</span><span class="desc">${desc}</span>
+      </div>`).join('') + `</div>`;
+}
+
+document.getElementById('legendSearch').addEventListener('input', (e)=>{
+  const q = e.target.value.toLowerCase().trim();
+  document.querySelectorAll('.legend-item').forEach(el=>{
+    const match = !q || el.dataset.code.includes(q) || el.dataset.desc.includes(q);
+    el.classList.toggle('dim', !match);
+  });
+});
+
+/* ================== INIT ================== */
+renderLegend('brown');
+
+</script>
+</body>
+</html>
