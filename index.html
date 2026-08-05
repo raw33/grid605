@@ -203,8 +203,7 @@
   <header>
     <h1>🧭 Hub City <span>Site Finder</span> 📍</h1>
     <nav>
-      <a class="primary" href="https://www.arcgis.com/home/webscene/viewer.html?webscene=7d468c061455426cb9170e8834e1c6c5" target="_blank" rel="noopener">🏙️ 3D Aberdeen ↗</a>
-      <a href="#" onclick="openZoningSection();return false;">🗺️ Zoning Map Viewer</a>
+      <a class="primary" href="https://www.arcgis.com/apps/mapviewer/index.html?webmap=29c11e5ccedf4c7b952d41a42b3c95b5" target="_blank" rel="noopener">🗺️ Infrastructure Map ↗</a>
       <a href="https://beacon.schneidercorp.com/Application.aspx?AppID=68&LayerID=436&PageTypeID=1&PageID=915" target="_blank" rel="noopener">Brown County Beacon ↗</a>
       <a href="https://www.1stdistrict.org/edmundsts/" target="_blank" rel="noopener">Edmunds County GIS ↗</a>
       <a href="https://experience.arcgis.com/experience/0e166ed44a684f51ae9f7d2fe6d54aed/" target="_blank" rel="noopener">Aberdeen GIS ↗</a>
@@ -215,7 +214,7 @@
   <main>
     <div class="intro">
       <h2>Infrastructure, Property &amp; Development Intelligence</h2>
-      <p>Live ArcGIS map for Aberdeen and the surrounding north-central South Dakota area. Pan, zoom, and use the legend and bookmarks below — click <strong>Full Screen</strong> for a larger view, or <strong>Open with Layers</strong> to access the full ArcGIS Map Viewer. For zoning reference, use the dedicated viewer for Brown County, Aberdeen, Groton, and additional nearby communities.</p>
+      <p>The Aberdeen Industrial Infrastructure Map is the primary interactive map for Aberdeen and the surrounding north-central South Dakota area. Pan, zoom, and explore development sites, transportation, energy, utilities, property, and environmental context — click <strong>Full Screen</strong> for a larger view or <strong>Open with Layers</strong> for the complete ArcGIS experience.</p>
     </div>
 
     <div class="map-wrap">
@@ -223,29 +222,21 @@
         <span class="hint">Tip: use Full Screen for the best view on smaller windows.</span>
         <div class="map-actions">
           <a class="btn" href="fullscreen-map.html">⛶ Full Screen Page</a>
-          <a class="btn" href="https://www.arcgis.com/home/webscene/viewer.html?webscene=7d468c061455426cb9170e8834e1c6c5" target="_blank" rel="noopener">🏙️ Open 3D Aberdeen ↗</a>
-          <a class="btn" href="https://www.arcgis.com/apps/mapviewer/index.html?webmap=f6c1bdd50de24b369934cf3c94c475dd&center=-98.4880731,45.465408330081374&scale=577790.554289" target="_blank" rel="noopener">🧭 Open with Layers ↗</a>
+          <a class="btn" href="https://www.arcgis.com/apps/mapviewer/index.html?webmap=29c11e5ccedf4c7b952d41a42b3c95b5" target="_blank" rel="noopener">🧭 Open with Layers ↗</a>
         </div>
       </div>
       <arcgis-embedded-map
         style="height:820px;width:100%;"
-        item-id="f6c1bdd50de24b369934cf3c94c475dd"
+        item-id="29c11e5ccedf4c7b952d41a42b3c95b5"
         theme="dark"
         share-enabled
         basemap-gallery-enabled
         time-zone-label-enabled
-        center="-98.4880731,45.465408330081374"
-        scale="577790.554289"
         portal-url="https://www.arcgis.com">
       </arcgis-embedded-map>
     </div>
 
     <div class="cards">
-      <div class="card">
-        <h3>🏙️ 3D Aberdeen</h3>
-        <p>Explore generalized existing buildings in 3D and compare five conceptual industrial buildings staged beside the Roosevelt development area.</p>
-        <a href="https://www.arcgis.com/home/webscene/viewer.html?webscene=7d468c061455426cb9170e8834e1c6c5" target="_blank" rel="noopener">Open the 3D scene ↗</a>
-      </div>
       <div class="card">
         <h3>🏭 Building Templates</h3>
         <p>Download exact 5,000, 10,000, 25,000, 50,000, and 100,000-square-foot footprints for preliminary site-fit screening.</p>
@@ -257,11 +248,6 @@
           <a href="assets/building-templates/building-50000-sq-ft.kml" download>50K KML</a>
           <a href="assets/building-templates/building-100000-sq-ft.kml" download>100K KML</a>
         </div>
-      </div>
-      <div class="card">
-        <h3>🗺️ Zoning Map Viewer</h3>
-        <p>Pan, zoom, and search map-specific legends for Brown County, Aberdeen, Groton, and additional nearby communities as they are added.</p>
-        <a href="#" onclick="openZoningSection();return false;">Open viewer →</a>
       </div>
       <div class="card">
         <h3>📋 Brown County Beacon</h3>
